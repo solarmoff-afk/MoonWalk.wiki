@@ -28,7 +28,7 @@ struct ExampleApp {
     sprite_id: Option<ObjectId>,
 }
 
-impl TextureApp {
+impl ExampleApp {
     fn new() -> Self {
         Self {
             sprite_id: None,
@@ -39,7 +39,7 @@ impl TextureApp {
 
 После объявления главной структуры необходимо реализовать для неё трейт Application из moonwalk_bootstrap
 ```rust
-impl Application for TextureApp {
+impl Application for ExampleApp {
 
 }
 ```
@@ -132,4 +132,21 @@ pub struct WindowSettings {
 
 ```rust
 let settings = WindowSettings::new("MoonWalk example app", 800.0, 600.0).resizable(true);
+```
+
+### Запуск
+Для запуска используем структуру Runner передавая WindowSettings и нашу структуру **let app = ExampleApp::new();**
+
+```rust
+Runner::run(app, settings)
+```
+
+### Итоговая функция main
+```rust
+#[cfg(not(target_os = "android"))]
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = ExampleApp::new();
+    let settings = WindowSettings::new("MoonWalk Texture Test", 800.0, 600.0).resizable(true);
+    Runner::run(app, settings)
+}
 ```
