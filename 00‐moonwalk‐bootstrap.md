@@ -7,14 +7,14 @@
 - moonwalk_bootstrap с Application для трейта приложения, WindowSettings для настроек окна (На android формально нет окон, но настройки также необходимы) и Runner для запуска приложения
 - glam с двумерным и четырехмерным вектором (Vec2 и Vec4) для тестового использования MoonWalk
 
-## В начале файла это выглядит так:
+## Подключение общих крейтов
 ```rust
 use moonwalk::{MoonWalk, ObjectId};
 use moonwalk_bootstrap::{Application, Runner, WindowSettings};
 use glam::{Vec2, Vec4};
 ```
 
-## Дополнительно для android
+## Дополнительное подключение для android
 ```rust
 #[cfg(target_os = "android")]
 use android_activity::AndroidApp;
