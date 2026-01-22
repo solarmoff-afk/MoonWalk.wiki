@@ -1,5 +1,5 @@
 # Введение в MoonWalk
-MoonWalk это графический gpu рендер движок с большим спектром применения написанный на языке rust. MoonWalk основан на wgpu (реализация стандарта WebGPU для rust) что позволяет ему использовать OpenGL (3.3), OpenGL ES, Metal (на ios/macos), Vulkan, DirectX, WebGL/WebGPU в зависимости от платформы и возможностей видеокарты
+MoonWalk это графический gpu рендер движок с большим спектром применения написанный на языке rust. MoonWalk основан на wgpu (реализация стандарта WebGPU для rust) что позволяет ему использовать OpenGL (3.3), OpenGL ES, Metal (на ios/macos), Vulkan, DirectX, WebGL/WebGPU в зависимости от платформы и возможностей видеокарты. Для аргументов большинства методов используется крейт **glam**, подробнее [ЗДЕСЬ](https://crates.io/crates/glam)
 
 Основной шейдерный язык MoonWalk это **WGSL**. Его документацию можно найти [ЗДЕСЬ](https://www.w3.org/TR/WGSL/), дополнительный материал [ЗДЕСЬ](https://webgpufundamentals.org/webgpu/lessons/webgpu-wgsl-function-reference.html)
 
