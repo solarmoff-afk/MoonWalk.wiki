@@ -58,4 +58,61 @@ impl Application for TextureApp {
 ### Метод on_draw
 Вызывается каждый кадр как и **on_update**, но в отличии от on_update имеет среди аргументов экземпляр структуры MoonWalk. **on_update** можно используется для обновлений не связанных с рендером, а **on_draw** для связанных. Аргументы:
 - **&mut self**
--
+- **mw: &mut MoonWalk** - Экземпляр основной структуры движка
+
+### Метод on_resize
+Вызывается при изменении размеров окна. Вызов невозможен на android. Аргументы:
+- **&mut self**
+- **mw: &mut MoonWalk** - Экземпляр основной структуры движка
+- **viewport: Vec2** - **Физические** размеры окна. X это ширина, Y это высота
+
+### Метод on_pre_render
+Вызывается перед рендером, может вернуть цвет для очистки экрана (опционально). Аргументы:
+- **&mut self**
+
+### Метод on_touch
+Вызывается при нажатии пальцем/мышкой по окну. Используются координаты относительно окна, а не оконного менеджера. Аргументы:
+- **&mut self**
+- **mw: &mut MoonWalk** - Экземпляр основной структуры движка
+- **phase: TouchPhase** - Событие из перечисления TouchPhase
+- **position: Vec2** - Физическая позиция клика
+
+#### Перечисление TouchPhase
+Оно используется для передачи события в функцию
+```rust
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum TouchPhase {
+    Started,     // Начало нажатия
+    Moved,       // Перемещение
+    Ended,       // Отпускание (release)
+    Cancelled,   // Отмена
+}
+```
+
+### Метод on_exit
+Вызывается при закрытии окна. Аргументы:
+- &mut self
+
+## Main функция
+В точке входа нужно заполнить WindowSettings и запустить приложение
+
+### Структура WindowSettings
+```rust
+#[derive(Debug, Clone)]
+pub struct WindowSettings {
+    pub title: String,
+    pub min_size: Option<Vec2>,
+    pub max_size: Option<Vec2>,
+    pub initial_size: Vec2,
+    pub resizable: bool,
+    pub transparent: bool,
+    pub decorated: bool,
+    pub clear_color: Option<Vec4>,
+}
+```
+
+Вы можете заполнить каждый параметр отдельно, либо использовать метод ::new() для быстрого старта
+
+```rust
+let settings = WindowSettings::new("MoonWalk example app", 800.0, 600.0).resizable(true);
+```
