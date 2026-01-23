@@ -165,6 +165,19 @@ pub fn apply_mask(&mut self, target_id: u32, mask_id: u32, invert: bool) {
 }
 ```
 
+## Простой пример маски
+```rust
+// Загружаем основную текстуру и текстуру-маску
+let main_texture = mw.load_texture("image.png").unwrap();
+let mask_texture = mw.load_texture("mask.png").unwrap(); // PNG с прозрачностью
+
+// Применяем маску
+mw.apply_mask(main_texture, mask_texture, false);
+
+// Теперь основная текстура имеет форму маски
+let sprite = mw.new_rect();
+mw.set_texture(sprite, main_texture);
+```
 
 ## Сложный пример маски
 ```rust
