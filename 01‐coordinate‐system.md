@@ -60,3 +60,12 @@ pub fn get_scale_factor(&self) -> f32 {
 
 }
 ```
+
+## Пример ручной настройки без moonwalk_bootstrap
+```rust
+// Пример ручной настройки при изменении размеров окна
+fn handle_resize(&mut self, mw: &mut MoonWalk, new_width: u32, new_height: u32, scale: f32) {
+    mw.set_viewport(new_width, new_height);
+    mw.set_scale_factor(scale);
+}
+```
