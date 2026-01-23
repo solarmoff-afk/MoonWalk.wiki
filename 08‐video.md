@@ -51,11 +51,21 @@ pub enum VideoFormat {
 ```
 
 ## Методы из структуры MoonVideo
+Здесь описаны методы в структуре MoonVideo экземпляр которой рекомендуется создавать через метод **mw.new_video_recorder**
+
 ### Добавление кадра в видео, add_frame
-Принимает экземпляр MoonWalk и id MoonWalk текстуры. Ничего не возвращает, добавляет в MoonVideo этот кадр
+Этот метод нужен для добавления кадра в MoonVideo. Принимает экземпляр MoonWalk и id MoonWalk текстуры. Может вернуть ошибку
 
 ```rust
 pub fn add_frame(&mut self, mw: &MoonWalk, texture_id: u32) -> Result<(), MoonWalkError> {
+    // ...
+}
+```
+
+### Завершить запись, finish
+Этот метод завершает кодировку и записывает видео на диск по пути который был указан при вызове **mw.new_video_recorder**
+```rust
+pub fn finish(mut self) -> Result<(), MoonWalkError> {
     // ...
 }
 ```
