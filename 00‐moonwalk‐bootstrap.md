@@ -146,7 +146,74 @@ Runner::run(app, settings)
 #[cfg(not(target_os = "android"))]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = ExampleApp::new();
-    let settings = WindowSettings::new("MoonWalk Texture Test", 800.0, 600.0).resizable(true);
+    let settings = WindowSettings::new("MoonWalk example app", 800.0, 600.0).resizable(true);
     Runner::run(app, settings)
 }
+```
+
+# Полный пример (ExampleApp)
+```rust
+use moonwalk::{MoonWalk, ObjectId};
+use moonwalk_bootstrap::{Application, Runner, WindowSettings};
+use glam::{Vec2, Vec4};
+
+#[cfg(target_os = "android")]
+use android_activity::AndroidApp;
+
+struct ExampleApp {
+    sprite_id: Option<ObjectId>,
+}
+
+impl ExampleApp {
+    fn new() -> Self {
+        Self {
+            sprite_id: None,
+        }
+    }
+}
+
+impl Application for ExampleApp {
+    fn on_start(&mut self, mw: &mut MoonWalk, viewport: Vec2) {
+        
+    }
+
+    fn on_update(&mut self, dt: f32) {
+
+    }
+
+    fn on_draw(&mut self, mw: &mut MoonWalk) {
+        
+    }
+
+    fn on_resize(&mut self, mw: &mut MoonWalk, viewport: Vec2) {
+        
+    }
+
+    // on_touch, on_pre_render и on_exit пропущены
+}
+
+#[cfg(not(target_os = "android"))]
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = ExampleApp::new();
+    let settings = WindowSettings::new("MoonWalk example", 800.0, 600.0).resizable(true);
+    Runner::run(app, settings)
+}
+
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+fn android_main(app: AndroidApp) {
+    android_logger::init_once(
+        android_logger::Config::default().with_max_level(log::LevelFilter::Info)
+    );
+
+    // Для logcat
+    log::info!("MoonWalk: android_main started");
+
+    let stress_app = ExampleApp::new();
+    let settings = WindowSettings::new("MoonWalk example", 0.0, 0.0);
+    Runner::run(stress_app, settings, app).unwrap();
+}
+
+#[cfg(target_os = "android")]
+fn main() {}
 ```
