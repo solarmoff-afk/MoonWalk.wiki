@@ -71,3 +71,45 @@ match load_and_apply_texture(mw, "assets/test.png") {
     Err(e) => eprintln!("Ошибка загрузки текстуры: {:?}", e),
 }
 ```
+
+# Получение пикселя из текстуры, get_texture_pixel
+Этот метод нужен чтобы получить цвет конкретного пикселя текстуры по физическим координатам текстуры. Принимает x и y. Не Vec2 так как не является настройкой какого либо объекта. Возвращает option для цвета пикселя текстуры по физическим координатам в Vec4 из glam и в диапазоне от 0.0 до 1.0 (для единообразия api). Если координаты выходят за размер текстуры то возвращает None. 
+
+> Эта операция медленная, не рекомендуется использовать каждый кадр
+pub fn get_texture_pixel(&self, texture_id: u32, x: u32, y: u32) -> Option<glam::Vec4> {
+    // ...
+}
+
+# Получение размера текстуры, get_texture_size
+Возвращает размер текстуры в физических пикселях (ширина и высота), а если текстура не найдена то возвращает нули Vec2 [0.0, 0.0]
+pub fn get_texture_size(&self, texture_id: u32) -> glam::Vec2 {
+    // ...
+}
+
+# Примеры использования get_texture_pixel и get_texture_size
+```rust
+// Загружаем текстуру
+let texture_id = mw.load_texture("assets/image.png").unwrap();
+
+// Получаем размер текстуры
+let texture_size = mw.get_texture_size(texture_id);
+println!("Размер текстуры: {}x{}", texture_size.x, texture_size.y);
+
+// Получаем цвет центрального пикселя
+let center_x = (texture_size.x as u32) / 2;
+let center_y = (texture_size.y as u32) / 2;
+
+if let Some(pixel_color) = mw.get_texture_pixel(texture_id, center_x, center_y) {
+    println!("Центральный пиксель: R={}, G={}, B={}, A={}",
+        pixel_color.x, pixel_color.y, pixel_color.z, pixel_color.w);
+}
+
+// Проверка нажатия по непрозрачной части текстуры
+fn is_click_on_texture(mw: &MoonWalk, texture_id: u32, click_x: u32, click_y: u32) -> bool {
+    if let Some(pixel) = mw.get_texture_pixel(texture_id, click_x, click_y) {
+        pixel.w > 0.1 // Альфа-канал больше 0.1
+    } else {
+        false // Клик вне текстуры
+    }
+}
+```
